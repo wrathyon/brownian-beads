@@ -3,7 +3,8 @@ package physics;
 import java.util.List;
 
 /**
- * Computes diffusion variance and estimates Boltzmann's constant and Avogadro's number
+ * Computes diffusion variance and estimates Boltzmann's constant and Avogadro's
+ * number
  * via Einstein's Brownian motion relation and the Stokes-Einstein equation.
  */
 public class Estimator {
@@ -35,11 +36,9 @@ public class Estimator {
 
     /** Estimates Boltzmann's constant: k = 6 * pi * eta * rho * D / T. */
     public double calculateBoltzmann() {
-        return (
-            6 * this.calculateDiffusion() *
-            Math.PI * PhysicalConstants.VISCOSITY *
-            PhysicalConstants.BEAD_RADIUS
-        ) / PhysicalConstants.TEMPERATURE;
+        return (6 * this.calculateDiffusion() *
+                Math.PI * PhysicalConstants.VISCOSITY *
+                PhysicalConstants.BEAD_RADIUS) / PhysicalConstants.TEMPERATURE;
     }
 
     /** Estimates Avogadro's number: N_A = R / k. */

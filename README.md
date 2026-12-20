@@ -3,7 +3,7 @@
 [![Java](https://img.shields.io/badge/Java-11%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
 [![Architecture](https://img.shields.io/badge/Design-SOLID%20Principles-brightgreen?style=flat-square)](#architecture)
 
-A computational physics and computer vision system in Java that replicates Jean Baptiste Perrin's Nobel Prize-winning experiment (1926). By tracking microscopic polystyrene beads undergoing Brownian motion in water, the project validates Albert Einstein's 1905 kinetic theory and estimates two fundamental physical constants: **Boltzmann's constant (*k*)** and **Avogadro's number (*N_A*)**.
+A computational physics and computer vision system in Java that replicates Jean Baptiste Perrin's Nobel Prize-winning experiment (1926). By tracking microscopic polystyrene beads undergoing Brownian motion in water, the project validates Albert Einstein's 1905 kinetic theory and estimates two fundamental physical constants: **Boltzmann's constant (_k_)** and **Avogadro's number (_N_A_)**.
 
 ---
 
@@ -30,7 +30,7 @@ This project automates Perrin's manual measurements via three automated stages:
 
 1. **Blob detection** – Locates polystyrene micro-beads in noisy fluorescence microscopy frames using luminance thresholding and 4-connected DFS.
 2. **Particle tracking** – Matches beads across consecutive video frames (Δt = 0.5 s) using greedy nearest-neighbour matching.
-3. **Statistical estimation** – Computes displacement variance, the self-diffusion coefficient *D*, Boltzmann's constant *k*, and Avogadro's number *N_A* via the Stokes–Einstein relation.
+3. **Statistical estimation** – Computes displacement variance, the self-diffusion coefficient _D_, Boltzmann's constant _k_, and Avogadro's number _N_A_ via the Stokes–Einstein relation.
 
 ---
 
@@ -114,13 +114,13 @@ $$D = \frac{1}{2N} \sum_{i=1}^{N} r_i^2$$
 
 $$k = \frac{6\pi\,\eta\,\rho\,D}{T}$$
 
-| Symbol | Meaning | Value |
-|---|---|---|
-| $T$ | Temperature | 297 K |
-| $\eta$ | Water viscosity | 9.135 × 10⁻⁴ N s m⁻² |
-| $\rho$ | Bead radius | 0.5 × 10⁻⁶ m |
-| $s$ | Pixel scale | 0.175 × 10⁻⁶ m pixel⁻¹ |
-| $R$ | Gas constant | 8.31446 J mol⁻¹ K⁻¹ |
+| Symbol | Meaning         | Value                  |
+| ------ | --------------- | ---------------------- |
+| $T$    | Temperature     | 297 K                  |
+| $\eta$ | Water viscosity | 9.135 × 10⁻⁴ N s m⁻²   |
+| $\rho$ | Bead radius     | 0.5 × 10⁻⁶ m           |
+| $s$    | Pixel scale     | 0.175 × 10⁻⁶ m pixel⁻¹ |
+| $R$    | Gas constant    | 8.31446 J mol⁻¹ K⁻¹    |
 
 ### Avogadro's number
 
@@ -233,11 +233,11 @@ Usage:
   estimate <min> <tau> <maxDistance> <image>...
 ```
 
-| Mode | Description |
-|---|---|
-| `beads` | Detects and prints all blobs with mass ≥ `min` in one image; also displays a binarised preview. |
-| `track` | Prints pixel displacements across consecutive frames to stdout. |
-| `estimate` | Runs the full pipeline and prints Boltzmann's constant and Avogadro's number. |
+| Mode       | Description                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| `beads`    | Detects and prints all blobs with mass ≥ `min` in one image; also displays a binarised preview. |
+| `track`    | Prints pixel displacements across consecutive frames to stdout.                                 |
+| `estimate` | Runs the full pipeline and prints Boltzmann's constant and Avogadro's number.                   |
 
 ---
 
@@ -291,6 +291,7 @@ java Main estimate 25 180.0 25.0 data/run_4/*.jpg
 Boltzmann = 1.3811E-23
 Avogadro  = 6.0201E+23
 ```
+
 ---
 
 ## 🖥 GUI Viewer
@@ -309,6 +310,7 @@ java gui.BrownianViewer data/run_4
 Without an argument it opens a folder chooser.
 
 **Features**
+
 - Play or scrub through a run, with detected beads circled and motion trails behind them
 - Sliders for threshold (τ), minimum bead size and maximum jump, plus a bright/dark bead toggle
 - Editable physics values, defaulting to the constants in `PhysicalConstants`
@@ -322,8 +324,8 @@ To reproduce the CLI result, set τ = 180, minimum size = 25 and maximum jump = 
 
 Ten experimental microscopy datasets are included, each recorded at **2 frames per second** (Δt = 0.5 s):
 
-| Path | Contents |
-|---|---|
-| `data/mp4/run_1.mp4` … `run_10.mp4` | Raw microscopy video recordings |
-| `data/run_1/` … `data/run_10/` | 200 JPEG frames per run, 640 × 480 px |
-| `data/brownian.gif` | Animated overview of Brownian motion |
+| Path                                | Contents                              |
+| ----------------------------------- | ------------------------------------- |
+| `data/mp4/run_1.mp4` … `run_10.mp4` | Raw microscopy video recordings       |
+| `data/run_1/` … `data/run_10/`      | 200 JPEG frames per run, 640 × 480 px |
+| `data/brownian.gif`                 | Animated overview of Brownian motion  |

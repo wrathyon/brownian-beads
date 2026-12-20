@@ -3,7 +3,8 @@ package imaging;
 import java.awt.Color;
 
 /**
- * Binarizes a picture to monochrome (white foreground, black background) using a {@link PixelClassifier}.
+ * Binarizes a picture to monochrome (white foreground, black background) using
+ * a {@link PixelClassifier}.
  */
 public class GrayscaleConverter implements ImageConverter {
     private final PixelClassifier classifier;

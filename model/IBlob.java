@@ -1,7 +1,8 @@
 package model;
 
 /**
- * Represents a 2D particle/blob characterized by mass and center-of-mass coordinates.
+ * Represents a 2D particle/blob characterized by mass and center-of-mass
+ * coordinates.
  */
 public interface IBlob {
     /** Returns the x-coordinate of the centroid. */
@@ -16,6 +17,8 @@ public interface IBlob {
     /** Accumulates pixel coordinates (x, y) into the blob. */
     void add(double x, double y);
 
-    /** Returns the Euclidean distance between the centroids of this and that blob. */
+    /**
+     * Returns the Euclidean distance between the centroids of this and that blob.
+     */
     double distanceTo(IBlob that);
 }

@@ -1,7 +1,8 @@
 package model;
 
 /**
- * Factory for creating {@link IBlob} instances, decoupling blob creation from detection logic.
+ * Factory for creating {@link IBlob} instances, decoupling blob creation from
+ * detection logic.
  */
 public class BlobFactory {
     /** Creates a new {@link IBlob} instance. */

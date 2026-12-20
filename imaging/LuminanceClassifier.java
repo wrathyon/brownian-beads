@@ -3,7 +3,8 @@ package imaging;
 import java.awt.Color;
 
 /**
- * Classifies pixels as foreground when ITU-R 601 luma (0.299R + 0.587G + 0.114B) >= tau.
+ * Classifies pixels as foreground when ITU-R 601 luma (0.299R + 0.587G +
+ * 0.114B) >= tau.
  */
 public class LuminanceClassifier implements PixelClassifier {
     private final double tau;
@@ -12,7 +13,7 @@ public class LuminanceClassifier implements PixelClassifier {
         this.tau = tau;
     }
 
-    @Override 
+    @Override
     public boolean isForeground(Color color) {
         if (color == null) {
             return false;
@@ -31,7 +32,7 @@ public class LuminanceClassifier implements PixelClassifier {
 
         for (int col = 0; col < image.width(); col++) {
             for (int row = 0; row < image.height(); row++) {
-                //image.get returns color not pixel
+                // image.get returns color not pixel
                 foregroundPixels[col][row] = this.isForeground(image.get(col, row));
             }
         }

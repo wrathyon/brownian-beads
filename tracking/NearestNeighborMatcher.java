@@ -6,7 +6,8 @@ import java.util.List;
 import model.IBlob;
 
 /**
- * Greedy nearest-neighbor matcher associating each bead in current frame to the nearest bead in previous frame.
+ * Greedy nearest-neighbor matcher associating each bead in current frame to the
+ * nearest bead in previous frame.
  */
 public class NearestNeighborMatcher implements BeadMatcher {
     @Override
@@ -20,7 +21,7 @@ public class NearestNeighborMatcher implements BeadMatcher {
         for (int i = 0; i < current.size(); i++) {
             double minDistance = Double.MAX_VALUE;
 
-            for (int j = 0; j < previous.size(); j++) {                
+            for (int j = 0; j < previous.size(); j++) {
                 double distance = current.get(i).distanceTo(previous.get(j));
 
                 if (distance < minDistance) {

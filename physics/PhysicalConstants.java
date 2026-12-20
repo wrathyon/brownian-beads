@@ -1,10 +1,12 @@
 package physics;
 
 /**
- * Physical and calibration constants for Brownian motion and the Stokes-Einstein relation.
+ * Physical and calibration constants for Brownian motion and the
+ * Stokes-Einstein relation.
  */
 public final class PhysicalConstants {
-    private PhysicalConstants() {}
+    private PhysicalConstants() {
+    }
 
     /** Absolute temperature of water in Kelvins (24°C). */
     public static final double TEMPERATURE = 297.0;

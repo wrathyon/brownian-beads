@@ -10,9 +10,10 @@ import tracking.*;
 
 /**
  * Unified CLI entry point for three modes:
- *   beads    – detect and print blobs in a single image.
- *   track    – print displacement distances across consecutive frames.
- *   estimate – run the full pipeline and print Boltzmann's constant and Avogadro's number.
+ * beads – detect and print blobs in a single image.
+ * track – print displacement distances across consecutive frames.
+ * estimate – run the full pipeline and print Boltzmann's constant and
+ * Avogadro's number.
  */
 public class Main {
     public static void main(String[] args) {
@@ -85,7 +86,8 @@ public class Main {
         System.out.printf("Avogadro  = %.4E%n", estimator.calculateAvogadro());
     }
 
-    // Shared pipeline: loads frames, detects beads, tracks and flattens all displacements.
+    // Shared pipeline: loads frames, detects beads, tracks and flattens all
+    // displacements.
     private static List<Double> trackAll(String[] args) {
         int min = Integer.parseInt(args[1]);
         double tau = Double.parseDouble(args[2]);
@@ -115,10 +117,10 @@ public class Main {
 
     private static void usage() {
         System.err.println("""
-            Usage:
-              beads    <min> <tau> <image>
-              track    <min> <tau> <maxDistance> <image>...
-              estimate <min> <tau> <maxDistance> <image>...""");
+                Usage:
+                  beads    <min> <tau> <image>
+                  track    <min> <tau> <maxDistance> <image>...
+                  estimate <min> <tau> <maxDistance> <image>...""");
         System.exit(1);
     }
 }

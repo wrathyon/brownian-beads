@@ -1,7 +1,8 @@
 package model;
 
 /**
- * Accumulator implementation of {@link IBlob} tracking center-of-mass on demand.
+ * Accumulator implementation of {@link IBlob} tracking center-of-mass on
+ * demand.
  */
 public class Blob implements IBlob {
     private double sumX;
@@ -58,9 +59,8 @@ public class Blob implements IBlob {
             return String.format("%2d (%8.4f, %8.4f)", 0, 0.0, 0.0);
         }
         return String.format("%2d (%8.4f, %8.4f)",
-            this.mass,
-            this.getCenterX(),
-            this.getCenterY()
-        );
+                this.mass,
+                this.getCenterX(),
+                this.getCenterY());
     }
 }

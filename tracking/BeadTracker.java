@@ -7,7 +7,8 @@ import java.util.List;
 import model.IBlob;
 
 /**
- * Tracks particle displacements across consecutive video frame pairs using an injected {@link BeadMatcher}.
+ * Tracks particle displacements across consecutive video frame pairs using an
+ * injected {@link BeadMatcher}.
  */
 public class BeadTracker {
     private final List<List<IBlob>> blobsList;
@@ -28,8 +29,7 @@ public class BeadTracker {
 
         for (int i = 0; i < blobsList.size() - 1; i++) {
             displacements.add(
-                beadMatcher.matchDistance(this.blobsList.get(i + 1), this.blobsList.get(i), maxDistance)
-            );
+                    beadMatcher.matchDistance(this.blobsList.get(i + 1), this.blobsList.get(i), maxDistance));
         }
 
         return displacements;

@@ -10,7 +10,8 @@ import model.IBlob;
  * Utility class to filter blobs by minimum mass (pixel count).
  */
 public final class BeadFinder {
-    private BeadFinder() {}
+    private BeadFinder() {
+    }
 
     /** Filters and returns only blobs with mass >= min. */
     public static List<IBlob> filter(List<IBlob> blobs, int min) {
