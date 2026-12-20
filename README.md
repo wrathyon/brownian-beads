@@ -65,10 +65,10 @@ brownian-beads/
 │   ├── Blob.java                    # Accumulator implementation (centre-of-mass tracking)
 │   └── BlobFactory.java             # Factory creating IBlob instances
 │
-├── imaging/                         # (unchanged)
-├── detecting/                       # (unchanged)
-├── tracking/                        # (unchanged)
-├── physics/                         # (unchanged)
+├── imaging/                         # Image I/O and pixel classification
+├── detecting/                       # Connected-component analysis
+├── tracking/                        # Multi-frame particle correspondence
+├── physics/                         # Statistical physics
 │
 ├── gui/                             # Interactive Swing viewer
 │   ├── BrownianViewer.java          # Frame playback, bead tracking overlay, live k / N_A estimate
