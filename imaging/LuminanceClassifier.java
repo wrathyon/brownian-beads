@@ -31,6 +31,7 @@ public class LuminanceClassifier implements PixelClassifier {
 
         for (int col = 0; col < image.width(); col++) {
             for (int row = 0; row < image.height(); row++) {
+                //image.get returns color not pixel
                 foregroundPixels[col][row] = this.isForeground(image.get(col, row));
             }
         }

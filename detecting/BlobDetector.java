@@ -46,7 +46,7 @@ public class BlobDetector {
 
     // Explores 4-connected neighboring foreground pixels recursively
     private void dfs(int width, int height, int col, int row, IBlob blob,
-                        boolean[][] foregroundPixels, boolean[][] isVisited) {
+                     boolean[][] foregroundPixels, boolean[][] isVisited) {
         if (col < 0 || col >= width || row < 0 || row >= height) {
             return;
         }

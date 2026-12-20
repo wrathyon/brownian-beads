@@ -65,7 +65,7 @@ public class Main {
             System.out.println(bead);
         }
 
-        // Show binarised preview
+        // Show binarized preview
         ImageConverter converter = new GrayscaleConverter(classifier);
         Picture grayscaled = converter.convert(image);
         grayscaled.show();

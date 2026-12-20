@@ -15,6 +15,7 @@ A computational physics and computer vision system in Java that replicates Jean 
 - [Mathematical Formulation](#-mathematical-formulation)
 - [Package & API Reference](#-package--api-reference)
 - [Build & Run](#-build--run)
+- [GUI Viewer](#-gui-viewer)
 - [Datasets](#-datasets)
 
 ---
@@ -64,30 +65,23 @@ brownian-beads/
 │   ├── Blob.java                    # Accumulator implementation (centre-of-mass tracking)
 │   └── BlobFactory.java             # Factory creating IBlob instances
 │
-├── imaging/                         # Image I/O and pixel classification
-│   ├── Picture.java                 # Princeton stdlib Picture wrapper (pixel-level access)
-│   ├── PixelClassifier.java         # Interface: isForeground(Color) + getForegroundPixels()
-│   ├── LuminanceClassifier.java     # ITU-R luminance threshold classifier
-│   ├── ImageConverter.java          # Interface: convert(Picture) → Picture
-│   └── GrayscaleConverter.java      # Binarises an image using a PixelClassifier
+├── imaging/                         # (unchanged)
+├── detecting/                       # (unchanged)
+├── tracking/                        # (unchanged)
+├── physics/                         # (unchanged)
 │
-├── detecting/                       # Connected-component analysis
-│   ├── BlobDetector.java            # 4-connected DFS over foreground pixel grid
-│   └── BeadFinder.java              # Static filter: keeps blobs with mass ≥ min
+├── gui/                             # Interactive Swing viewer
+│   ├── BrownianViewer.java          # Frame playback, bead tracking overlay, live k / N_A estimate
+│   └── Ui.java                      # Shared colours, fonts and custom widgets
 │
-├── tracking/                        # Multi-frame particle correspondence
-│   ├── BeadMatcher.java             # Interface: matchDistance(current, previous, maxDist)
-│   ├── NearestNeighborMatcher.java  # Greedy nearest-neighbour implementation
-│   └── BeadTracker.java             # Iterates consecutive frame pairs
-│
-├── physics/                         # Statistical physics
-│   ├── PhysicalConstants.java       # T, η, r, s, R constants
-│   └── Estimator.java               # Variance → D → k → N_A
+├── docs/
+│   └── gui.png                      # Screenshot used in the README
 │
 └── data/
     ├── brownian.gif                 # Annotated animation of Brownian motion
     ├── mp4/run_1.mp4 … run_10.mp4   # Raw microscopy videos
     └── run_1/ … run_10/             # 200 JPEG frames per run (640 × 480 px)
+
 ```
 
 ---
@@ -297,6 +291,30 @@ java Main estimate 25 180.0 25.0 data/run_4/*.jpg
 Boltzmann = 1.3811E-23
 Avogadro  = 6.0201E+23
 ```
+---
+
+## 🖥 GUI Viewer
+
+An interactive Swing viewer for the frames, the tracking and the live estimate.
+
+![GUI viewer](docs/gui.png)
+
+**Run** (from the repo root):
+
+```
+javac gui/*.java
+java gui.BrownianViewer data/run_4
+```
+
+Without an argument it opens a folder chooser.
+
+**Features**
+- Play or scrub through a run, with detected beads circled and motion trails behind them
+- Sliders for threshold (τ), minimum bead size and maximum jump, plus a bright/dark bead toggle
+- Editable physics values, defaulting to the constants in `PhysicalConstants`
+- Live Boltzmann constant and Avogadro number with a histogram of per-frame displacements
+
+To reproduce the CLI result, set τ = 180, minimum size = 25 and maximum jump = 25.
 
 ---
 
